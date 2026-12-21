@@ -4,13 +4,28 @@
     - name: Install Nginx server Debian
       apt: 
         name: nginx
-        state: absent
+        state: present
+      become: true
+      copy:
+        src=index.html
+        dest=/var/www/html/index.html
       become: true
       when: ansible_facts["os_family"] == "Debian"
 
     - name: Install Nginx server on RHEL
       yum: 
         name: nginx
-        state: absent
+        state: present
+      become: true
+      copy:
+        src=index1.html
+        dest=/usr/share/nginx/html/index.html
       become: true
       when: ansible_facts["os_family"] == "RedHat"
+
+    - name: starting the service
+      service: 
+        name: nginx
+        state: started
+        enabled: true
+      become: true
